@@ -114,22 +114,25 @@ header.scrolled .nav{
 .icon-btn{
   width:40px;height:40px;display:grid;place-items:center;cursor:pointer;
   border:1px solid var(--stroke);border-radius:50%;background:var(--card);
-  color:var(--text);transition:.25s;
+  color:var(--text);position:relative;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1), border-color .25s;
 }
-.icon-btn:hover{transform:translateY(-2px) rotate(15deg);border-color:var(--brand)}
+.icon-btn:hover{transform:scale(1.6);border-color:var(--brand);z-index:10}
 .burger{display:none}
 
-/* ========== BUTTONS ========== */
+/* ========== BUTTONS (1.6x HOVER SCALE WITH CLEARANCE) ========== */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
   padding:13px 26px;border-radius:999px;font-weight:600;font-size:.94rem;
-  border:1px solid transparent;cursor:pointer;transition:.3s cubic-bezier(.4,0,.2,1);
-  position:relative;overflow:hidden; text-align: center;
+  border:1px solid transparent;cursor:pointer;
+  transform-origin:center;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease, border-color .3s ease;
+  position:relative;overflow:visible;text-align:center;
 }
 .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 10px 30px -8px var(--glow)}
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 40px -10px var(--glow)}
+.btn-primary:hover{transform:scale(1.6);box-shadow:0 18px 40px -10px var(--glow);z-index:10}
 .btn-ghost{border-color:var(--stroke);background:var(--card);color:var(--text)}
-.btn-ghost:hover{border-color:var(--brand);transform:translateY(-3px)}
+.btn-ghost:hover{border-color:var(--brand);transform:scale(1.6);z-index:10}
 
 /* ========== HERO ========== */
 .hero{min-height:100vh;display:flex;align-items:center;padding-top:120px}
@@ -149,17 +152,37 @@ header.scrolled .nav{
   animation:shine 6s linear infinite;
 }
 @keyframes shine{to{background-position:220% center}}
-.hero p.lead{color:var(--muted);font-size:clamp(0.95rem, 3vw, 1.08rem);max-width:520px;margin-bottom:34px}
+.hero p.lead{color:var(--muted);font-size:clamp(0.95rem, 3vw, 1.08rem);max-width:520px;margin-bottom:28px}
 .typed{color:var(--brand-2);font-weight:600}
 .cursor-bar{display:inline-block;width:2px;height:1.05em;background:var(--brand-2);vertical-align:-3px;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px}
-.socials{display:flex;gap:12px}
-.socials a{
-  width:42px;height:42px;display:grid;place-items:center;border-radius:12px;
-  border:1px solid var(--stroke);background:var(--card);color:var(--muted);transition:.3s;
+
+.hero-cta{
+  display:flex;gap:34px;row-gap:24px;flex-wrap:wrap;
+  padding:14px 0 18px;margin-bottom:26px;overflow:visible;
 }
-.socials a:hover{color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2));transform:translateY(-4px);border-color:transparent}
+
+/* Social Buttons with 1.6x Hover Animation & Safe Spacing */
+.socials{
+  display:inline-flex;align-items:center;gap:32px;
+  padding:14px 4px;overflow:visible;
+}
+.socials a{
+  width:42px;height:42px;display:inline-grid;place-items:center;border-radius:12px;
+  border:1px solid var(--stroke);background:var(--card);color:var(--muted);
+  position:relative;transform-origin:center;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1), background .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.socials a:first-child{transform-origin:left center}
+.socials a:last-child{transform-origin:right center}
+.socials a:hover{
+  color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  transform:scale(1.6);
+  border-color:transparent;
+  box-shadow:0 10px 25px var(--glow);
+  z-index:10;
+}
 
 /* avatar card */
 .avatar-card{
@@ -316,9 +339,11 @@ footer{border-top:1px solid var(--stroke);padding:34px 20px;text-align:center;co
 .modal-btn {
   background: var(--card); border: 1px solid var(--stroke); padding: 12px 30px;
   border-radius: 999px; color: var(--text); font-weight: 600; cursor: pointer;
-  transition: 0.2s; font-family: 'Inter', sans-serif; font-size: 0.95rem;
+  position: relative;
+  transition: transform .35s cubic-bezier(.34,1.56,.64,1), background .2s ease;
+  font-family: 'Inter', sans-serif; font-size: 0.95rem;
 }
-.modal-btn:hover { background: var(--stroke); transform: translateY(-2px); }
+.modal-btn:hover { background: var(--stroke); transform: scale(1.6); z-index: 10; }
 
 /* ========== RESPONSIVE (MOBILE OPTIMIZATION) ========== */
 @media(max-width:900px){
@@ -335,7 +360,7 @@ footer{border-top:1px solid var(--stroke);padding:34px 20px;text-align:center;co
   section{padding:80px 0}
 }
 @media(max-width:480px){
-  .hero-cta{flex-direction:column; width: 100%;}
+  .hero-cta{flex-direction:column; width: 100%; gap: 28px; padding: 16px 0;}
   .hero-cta .btn {width: 100%; justify-content: center;}
   .contact-box{padding: 40px 20px;}
   .contact-box .hero-cta {flex-direction:column; width:100%;}
@@ -383,18 +408,17 @@ footer{border-top:1px solid var(--stroke);padding:34px 20px;text-align:center;co
 <section class="hero" id="home">
   <div class="wrap hero-grid">
     <div>
-    <div class="badge reveal"><i></i> Open for freelance</div>
-      <h1 class="reveal">Hi, I'm Siddharth Kushwah —<br><span class="grad">I build<br>Android & web apps.</span></h1>
+      <div class="badge reveal"><i></i> Open for freelance</div>
+      <h1 class="reveal">Siddharth Kushwah —<br><span class="grad">Builds<br>Android & web apps.</span></h1>
       <p class="lead reveal">A Software Developer specialising in <span class="typed" id="typed"></span><span class="cursor-bar"></span><br>
         I combine robust engineering principles with clean UI/UX to deliver scalable, cross-platform applications and seamless user experiences.</p>
       <div class="hero-cta reveal">
         <a href="#work" class="btn btn-primary">View my work →</a>
         <a href="#contact" class="btn btn-ghost">Let's talk</a>
       </div>
-      </div>
       <div class="socials reveal">
-        <a href="https://github.com/sidkushwah" title="GitHub">GH</a>
-        <a href="https://www.linkedin.com/in/siddharth-kushwah-3791b8252/" title="LinkedIn">in</a>
+        <a href="https://github.com/sidkushwah" target="_blank" rel="noopener noreferrer" title="GitHub">GH</a>
+        <a href="https://www.linkedin.com/in/siddharth-kushwah-3791b8252/" target="_blank" rel="noopener noreferrer" title="LinkedIn">in</a>
       </div>
     </div>
     <div class="reveal">
@@ -418,22 +442,23 @@ footer{border-top:1px solid var(--stroke);padding:34px 20px;text-align:center;co
     <div class="sec-head reveal">
       <div class="kicker">What I do</div>
       <h2>Design meets engineering</h2>
-      <p>I blend intuitive UI/UX design with solid software engineering—backed by strong OOP and DSA fundamentals—to build efficient, scalable applications. Whether navigating Agile sprints or structured Waterfall lifecycles, I focus on writing clean code that delivers seamless user experiences.</p>    </div>
+      <p>I blend intuitive UI/UX design with solid software engineering—backed by strong OOP and DSA fundamentals—to build efficient, scalable applications. Whether navigating Agile sprints or structured Waterfall lifecycles, I focus on writing clean code that delivers seamless user experiences.</p>
+    </div>
     <div class="cards">
       <div class="card reveal">
         <div class="card-ico">🎨</div>
-      <h3>Android Development</h3>
-<p>Building modern Android applications using Kotlin, Flutter, Firebase, APIs, and location-based services with a focus on performance and clean architecture.</p>
+        <h3>Android Development</h3>
+        <p>Building modern Android applications using Kotlin, Flutter, Firebase, APIs, and location-based services with a focus on performance and clean architecture.</p>
       </div>
       <div class="card reveal">
         <div class="card-ico">⚡</div>
-       <h3>Flutter Development</h3>
-<p>Developing cross-platform applications with Flutter and Dart using GetX, REST APIs, Firebase, Google Maps, and responsive UI components.</p>
+        <h3>Flutter Development</h3>
+        <p>Developing cross-platform applications with Flutter and Dart using GetX, REST APIs, Firebase, Google Maps, and responsive UI components.</p>
       </div>
       <div class="card reveal">
         <div class="card-ico">🧩</div>
-       <h3>Software Engineering</h3>
-<p>Applying OOP, DSA, database concepts, Agile methodologies, and software engineering principles to design and develop scalable applications.</p>
+        <h3>Software Engineering</h3>
+        <p>Applying OOP, DSA, database concepts, Agile methodologies, and software engineering principles to design and develop scalable applications.</p>
       </div>
     </div>
   </div>
@@ -618,7 +643,7 @@ tb.textContent = root.dataset.theme==='dark' ? '🌙' : '☀️';
 tb.onclick=()=>{
   root.dataset.theme = root.dataset.theme==='dark'?'light':'dark';
   localStorage.setItem('theme',root.dataset.theme);
-  tb.textContent = root.dataset.theme==='dark'?'🌙':'☀';
+  tb.textContent = root.dataset.theme==='dark'?'🌙':'☀️';
 };
 
 /* ---- Global Error Modal Logic ---- */
@@ -631,7 +656,6 @@ function showError(msg) {
 function closeError() {
   errorModal.classList.remove('active');
 }
-// Close modal when clicking outside the box
 errorModal.addEventListener('click', (e) => {
   if (e.target === errorModal) closeError();
 });
@@ -643,13 +667,11 @@ let width = canvas.width = window.innerWidth;
 let height = canvas.height = window.innerHeight;
 
 let particles = [];
-const mouse = { x: null, y: null, radius: 150 }; // Slightly reduced radius for mobile
+const mouse = { x: null, y: null, radius: 150 };
 
-// Mouse events
 window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
 window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
 
-// Touch events for mobile screens
 window.addEventListener('touchstart', (e) => {
   mouse.x = e.touches[0].clientX;
   mouse.y = e.touches[0].clientY;
@@ -736,7 +758,6 @@ function animate() {
     }
   }
   
-  // Draw exact pointer circle tracker
   if (mouse.x != null) {
     ctx.beginPath();
     ctx.arc(mouse.x, mouse.y, 8, 0, Math.PI * 2);
